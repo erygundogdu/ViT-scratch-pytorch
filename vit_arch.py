@@ -5,8 +5,8 @@ import math
 class Embedding(nn.Module):
     def __init__(self,d):
         super().__init__()
-        self.patch_size = 16
-        self.shape = 640
+        self.patch_size = 8
+        self.shape = 32
         self.c = 3
         self.n = (self.shape **2) // (self.patch_size **2)
         self.layer = nn.Linear(self.patch_size**2 * self.c,d)
@@ -95,10 +95,10 @@ class ViTClassifier(nn.Module):
         logit = self.head(cls_token)
         return logit
     
-img = torch.randn(4,3,640,640)
-obj = ViTClassifier(l = 4, d=512,num_heads=8,cls=3)
-out = obj(img)
-print(out.shape)
+# img = torch.randn(4,3,640,640)
+# obj = ViTClassifier(l = 4, d=512,num_heads=8,cls=3)
+# out = obj(img)
+# print(out.shape)
 
 ## positional encoding N+1,D
 ## embedding weights c*p**2, d pca
