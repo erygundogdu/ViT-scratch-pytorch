@@ -1,0 +1,41 @@
+# Starting values, not an optimized DIOR recipe. LR is never batch-size scaled.
+optimizer: AdamW
+lr0: 0.0005
+backbone_lr_mult: 0.1
+weight_decay: 0.0001
+warmup_epochs: 3
+warmup_start_factor: 0.1
+lrf: 0.05
+scheduler: cosine
+grad_clip_norm: 1.0
+cls_weight: 1.0
+box_weight: 2.0
+centerness_weight: 1.0
+focal_alpha: 0.25
+focal_gamma: 2.0
+center_sampling_radius: 1.5
+regression_ranges: [[0, 32], [32, 64], [64, 128], [128, null]]
+assignment_chunk_size: 2048
+hsv_h: 0.015
+hsv_s: 0.5
+hsv_v: 0.3
+degrees: 10.0
+translate: 0.1
+# Uniform zoom in [1-scale, 1+scale], i.e. [0.5,1.5].
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.2
+fliplr: 0.5
+mosaic: 0.0
+mixup: 0.0
+close_mosaic: 20
+# Conservative for tiny aerial targets: >=1 pixel per side, >=5% retained area.
+min_box_size: 1.0
+min_retained_area: 0.05
+score_threshold: 0.05
+pre_nms_topk: 10000
+nms_iou: 0.6
+max_detections: 1000
+precision_recall_score: 0.25
+ema_decay: 0.9999

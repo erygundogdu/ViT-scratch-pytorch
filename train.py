@@ -1,6 +1,7 @@
 import torch 
 import torch.nn as nn
 import torch.optim as optim
+from pathlib import Path
 from torch.utils.data import DataLoader, random_split
 from vit_arch import ViTClassifier
 from data_loader import get_data_loaders
@@ -32,10 +33,16 @@ epoch = 10
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 model = ViTClassifier(l=2,d=256,num_heads=4,cls=10).to(device)
-optimizer = optim.AdamW(model.parameters(),lr = 0.001,weight_decay=0.0001)
+optimizer = optim.AdamW(model.parameters(),lr = 0.01,weight_decay=0.001)
 criterion = nn.CrossEntropyLoss()
 
-def train(epochs = epoch):
+def train(epochs = epoch, resume=False):
+    if resume and Path("model.pt").is_file():
+        model.load_state_dict(
+            torch.load("model.pt", map_location=device, weights_only=True)
+        )
+        print("Loaded model weights from model.pt")
+
     experiment_dir = create_experiment_dir()
     print(f"Training plots: {experiment_dir}")
     best_acc = -10e8
@@ -43,6 +50,7 @@ def train(epochs = epoch):
     val_loss = []
     val_acc = []
     train_acc = []
+    
 
     for epoch in range(1, epochs + 1):
         model.train()
@@ -123,7 +131,7 @@ def test(checkpoint_path="model.pt"):
 
 
 if __name__ == "__main__":
-    train(50)
+    train(50,resume=True)
 
 
 
