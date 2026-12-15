@@ -4,7 +4,7 @@ import unittest
 
 import torch
 
-from vit_arch import ViTClassifier
+from vit_cls.vit_arch import ViTClassifier
 
 
 CONFIG = dict(l=2, d=256, num_heads=4, cls=10)
