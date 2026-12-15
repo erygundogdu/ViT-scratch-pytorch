@@ -1,6 +1,0 @@
-# Example only; the original DIOR YAML can be used unchanged.
-path: C:/Users/statb/Desktop/yolov7/data/YOLODIOR-R
-train: train/images
-val: val/images
-nc: 3
-names: [airplane, ship, vehicle]
